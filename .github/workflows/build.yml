@@ -20,7 +20,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
 
       - name: Generate Gradle Wrapper (if not committed)
         run: |
@@ -37,4 +36,3 @@ jobs:
         with:
           name: bgcam-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          
