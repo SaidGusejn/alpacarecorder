@@ -21,12 +21,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Generate Gradle Wrapper (if not committed)
-        run: |
-          if [ ! -f "./gradlew" ] || [ ! -f "gradle/wrapper/gradle-wrapper.jar" ]; then
-            gradle wrapper --gradle-version 8.9
-          fi
-          chmod +x gradlew
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
@@ -34,5 +30,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bgcam-debug-apk
+          name: alpacarecorder-debug-apk
           path: app/build/outputs/apk/debug/*.apk
